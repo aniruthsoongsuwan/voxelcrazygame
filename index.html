@@ -1003,6 +1003,132 @@
         registerObstacle(x, z, 0.6, 0.6, 5.5, true);
       }
 
+      function createVoxelHouse(x, y, z, wallCol, roofCol) {
+        cityStructuresGroup.add(
+          createVoxelBox(5.5, 4.0, 5.5, wallCol, x, y + 2.0, z),
+          createVoxelBox(6.3, 1.2, 6.3, roofCol, x, y + 4.6, z),
+          createVoxelBox(4.5, 1.2, 4.5, roofCol, x, y + 5.8, z)
+        );
+        registerObstacle(x, z, 2.85, 2.85, 7.5, true);
+      }
+
+      function createVoxelWatchtower(x, y, z, stoneCol, accentCol) {
+        cityStructuresGroup.add(
+          createVoxelBox(3.4, 7.5, 3.4, stoneCol, x, y + 3.75, z),
+          createVoxelBox(4.2, 1.2, 4.2, accentCol, x, y + 8.0, z),
+          createVoxelBox(1.6, 2.4, 1.6, 0x38bdf8, x, y + 9.8, z, { emissive: accentCol, emissiveIntensity: 0.85 })
+        );
+        registerObstacle(x, z, 1.85, 1.85, 10.5, true);
+      }
+
+      // Build 8 Islands & Bridges
+      createFloatingIsland(0, 0, 0, 34, 34, 0x4ade80, 0x64748b);
+      scene.add(createVoxelBox(14, 0.2, 14, 0xe2e8f0, 0, 0.1, 0, { castShadow: false }));
+      scene.add(createVoxelBox(5, 0.8, 5, 0x94a3b8, 0, 0.4, 0));
+      const centerCrystal = createVoxelBox(1.2, 3.6, 1.2, 0x7dd3fc, 0, 2.8, 0, { emissive: 0x38bdf8, emissiveIntensity: 0.85 });
+      scene.add(centerCrystal);
+      registerObstacle(0, 0, 2.55, 2.55, 4.5, false);
+
+      createFloatingIsland(-34, 0, 0, 20, 20, 0xfbbf24, 0x475569);
+      createSkyBridge(-17, 0, -24, 0, 0, 3.6);
+      scene.add(createVoxelBox(2.2, 1.6, 2.2, 0xf97316, -31, 0.8, 3, { emissive: 0xea580c, emissiveIntensity: 0.8 }));
+      registerObstacle(-31, 3, 1.2, 1.2, 2.5, false);
+
+      createFloatingIsland(0, 0, -36, 22, 22, 0xa855f7, 0x334155);
+      createSkyBridge(0, -17, 0, -25, 0, 3.6);
+      const beaconGroup = new THREE.Group();
+      beaconGroup.add(
+        createVoxelBox(7.2, 1.0, 7.2, 0xcbd5e1, 0, 0.5, -36),
+        createVoxelBox(5.6, 1.2, 5.6, 0xe2e8f0, 0, 1.6, -36),
+        createVoxelBox(0.95, 9.5, 0.95, 0xf1f5f9, -2.1, 7.0, -38.1),
+        createVoxelBox(0.95, 9.5, 0.95, 0xf1f5f9, 2.1, 7.0, -38.1),
+        createVoxelBox(0.95, 9.5, 0.95, 0xf1f5f9, -2.1, 7.0, -33.9),
+        createVoxelBox(0.95, 9.5, 0.95, 0xf1f5f9, 2.1, 7.0, -33.9),
+        createVoxelBox(2.2, 8.8, 2.2, 0x38bdf8, 0, 6.6, -36, { emissive: 0x0284c7, emissiveIntensity: 0.85 }),
+        createVoxelBox(5.4, 1.0, 5.4, 0xe2e8f0, 0, 11.8, -36)
+      );
+      const beaconCrystal = createVoxelBox(2.2, 3.8, 2.2, 0x38bdf8, 0, 15.2, -36, { emissive: 0x0284c7, emissiveIntensity: 0.95 });
+      const beaconRing1 = createVoxelBox(4.2, 0.35, 4.2, 0xfde047, 0, 14.5, -36, { emissive: 0xf59e0b, emissiveIntensity: 0.9 });
+      const beaconRing2 = createVoxelBox(3.4, 0.35, 3.4, 0x7dd3fc, 0, 16.0, -36, { emissive: 0x38bdf8, emissiveIntensity: 0.9 });
+      const beaconGuidePillar = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 55, 12), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.28 }));
+      beaconGuidePillar.position.set(0, 38, -36);
+      beaconGroup.add(beaconCrystal, beaconRing1, beaconRing2, beaconGuidePillar);
+      scene.add(beaconGroup);
+      registerObstacle(0, -36, 2.65, 2.65, 14.0, false);
+
+      createFloatingIsland(34, 0, 0, 18, 18, 0x34d399, 0x475569);
+      createSkyBridge(17, 0, 25, 0, 0, 3.6);
+      const boardingPadGroup = new THREE.Group();
+      boardingPadGroup.add(createVoxelBox(4.4, 0.35, 4.4, 0xe2e8f0, 38.5, 0.18, 0));
+      const boardingPadRing = createVoxelBox(3.4, 0.42, 3.4, 0x10b981, 38.5, 0.22, 0, { emissive: 0x059669, emissiveIntensity: 0.85 });
+      const boardingGuidePillar = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 45, 12), new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.0 }));
+      boardingGuidePillar.position.set(38.5, 22.5, 0);
+      boardingPadGroup.add(boardingPadRing, boardingGuidePillar);
+      scene.add(boardingPadGroup);
+
+      const airshipGroup = new THREE.Group();
+      airshipGroup.add(
+        createVoxelBox(7, 2.2, 3.2, 0x78350f, 44, 3.5, 0),
+        createVoxelBox(9, 3.6, 4.4, 0xfef3c7, 44, 8.2, 0, { emissive: 0xf59e0b, emissiveIntensity: 0.2 }),
+        createVoxelBox(1.6, 1.4, 2.2, 0x38bdf8, 39.8, 3.6, 0, { emissive: 0x0284c7, emissiveIntensity: 0.9 })
+      );
+      scene.add(airshipGroup);
+
+      createFloatingIsland(0, 0, 34, 18, 18, 0xf472b6, 0x475569);
+      createSkyBridge(0, 17, 0, 25, 0, 3.6);
+      createFloatingIsland(-34, 0, -36, 22, 22, 0x94a3b8, 0x1e293b);
+      createSkyBridge(-34, -10, -34, -25, 0, 3.6);
+      createSkyBridge(-11, -36, -23, -36, 0, 3.6);
+      createFloatingIsland(34, 0, -36, 20, 20, 0x38bdf8, 0x1e293b);
+      createSkyBridge(11, -36, 24, -36, 0, 3.6);
+      createSkyBridge(34, -9, 34, -26, 0, 3.6);
+      createFloatingIsland(-34, 0, 34, 20, 20, 0xfacc15, 0x334155);
+      createSkyBridge(-34, 10, -34, 24, 0, 3.6);
+      createSkyBridge(-9, 34, -24, 34, 0, 3.6);
+
+      // Evolving City Layout Every 7 Stages
+      let builtCityCycle = -1;
+      function rebuildCityLayoutForCycle(cycleIdx) {
+        builtCityCycle = cycleIdx;
+        while (cityStructuresGroup.children.length > 0) cityStructuresGroup.remove(cityStructuresGroup.children[0]);
+        dynamicCityObstacles.length = 0;
+        dynamicFoliageMats.length = 0;
+        const v = cycleIdx % 3;
+        const fc = getCurrentTheme().foliageColor;
+        if (v === 0) {
+          createVoxelHouse(-10, 0, -9, 0xf1f5f9, 0x2563eb);
+          createVoxelHouse(10, 0, -9, 0xf1f5f9, 0x0284c7);
+          createVoxelTree(-12, 0, 10, fc); createVoxelTree(12, 0, 10, fc);
+          createVoxelHouse(-36, 0, -4, 0xd6d3d1, 0xd97706);
+          createVoxelTree(36, 0, -5, fc); createVoxelTree(-5, 0, 36, fc); createVoxelTree(5, 0, 36, fc);
+          createVoxelWatchtower(-41, 0, -42, 0x475569, 0xef4444);
+          createVoxelWatchtower(-27, 0, -42, 0x475569, 0xef4444);
+          createVoxelHouse(34, 0, -39, 0xe2e8f0, 0x0284c7);
+          createVoxelHouse(-36, 0, 36, 0xfef08a, 0xb45309);
+        } else if (v === 1) {
+          createVoxelHouse(-11, 0, -11, 0xe2e8f0, 0x7c3aed);
+          createVoxelHouse(11, 0, -11, 0xe2e8f0, 0x7c3aed);
+          createVoxelHouse(-11, 0, 11, 0xe2e8f0, 0x0284c7);
+          createVoxelHouse(11, 0, 11, 0xe2e8f0, 0x0284c7);
+          createVoxelWatchtower(-38, 0, 5, 0x475569, 0xf59e0b);
+          createVoxelWatchtower(-8, 0, -42, 0x334155, 0x38bdf8);
+          createVoxelWatchtower(8, 0, -42, 0x334155, 0x38bdf8);
+          createVoxelHouse(0, 0, 38, 0xfef3c7, 0xec4899);
+          createVoxelWatchtower(29, 0, -40, 0xe2e8f0, 0x0284c7);
+          createVoxelWatchtower(39, 0, -40, 0xe2e8f0, 0x0284c7);
+        } else {
+          createVoxelWatchtower(-8.5, 0, -10.5, 0xe2e8f0, 0xfacc15);
+          createVoxelWatchtower(8.5, 0, -10.5, 0xe2e8f0, 0xfacc15);
+          createVoxelHouse(-12, 0, 0, 0xf1f5f9, 0x4f46e5);
+          createVoxelHouse(12, 0, 0, 0xf1f5f9, 0x4f46e5);
+          createVoxelWatchtower(-38, 0, -5, 0x78350f, 0xf97316);
+          createVoxelHouse(-7, 0, -41, 0xe2e8f0, 0x9333ea);
+          createVoxelHouse(7, 0, -41, 0xe2e8f0, 0x9333ea);
+          createVoxelWatchtower(-5, 0, 37, 0xe2e8f0, 0xec4899);
+          createVoxelWatchtower(5, 0, 37, 0xe2e8f0, 0xec4899);
+        }
+      }
+
       // --- Character Builder with Natural Shoulder-Pivoted Arms & Wrist-Pivoted Sword Grip ---
       function createVoxelCharacter(colors) {
         const root = new THREE.Group();
@@ -1421,6 +1547,220 @@
             hitRadius: isBoss ? 3.2 : 2.25, attackCooldown: 0, hitFlashTimer: 0, slamAnimTimer: 0, dead: false, respawnTimer: 0
           });
         }
+      }
+
+      rebuildCityLayoutForCycle(0);
+      spawnStageShards();
+      spawnRandomArmorPickups(3);
+      spawnStageEnemies();
+
+      function isPlayerAtAirshipDock() { return Math.hypot(playerObj.position.x - 37.0, playerObj.position.z - 0) <= 10.5; }
+
+      let beaconBeam = null;
+      function activateSkyBeacon() {
+        if (playerState.beaconActive || !arePreBeaconQuestsComplete()) return;
+        playerState.beaconActive = true;
+        playerState.quests.activatedBeacon = true;
+        AudioEngine.playSfx('upgrade');
+        boardingGuidePillar.material.opacity = 0.42;
+        beaconBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 80, 16), new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.55 }));
+        beaconBeam.position.set(0, 44, -36);
+        scene.add(beaconBeam);
+        gainExp(120); playerState.gold += 150;
+        spawnFloatingText(playerObj.position.clone().add(new THREE.Vector3(0, 3.2, 0)), tr('🌟 ภารกิจครบ 4/4! เดินไปขึ้นยานที่ท่าเรือตะวันออก!', '🌟 4/4 Complete! Walk to East Airship Dock!', '🌟 4/4 完成！请步行前往东方码头登船！'), '#fde047');
+        updateHUD(true);
+      }
+
+      const cutsceneOverlay = document.getElementById('cutscene-overlay');
+      const airshipBanner = document.getElementById('airship-ready-banner');
+      const deathOverlay = document.getElementById('death-overlay');
+
+      function applyStageVisuals() {
+        const theme = getCurrentTheme();
+        const targetCycle = Math.floor((playerState.stage - 1) / 7);
+        if (builtCityCycle !== targetCycle) rebuildCityLayoutForCycle(targetCycle);
+        const skyHex = playerState.isSunset ? theme.skySunset : theme.skyDay;
+        scene.background.setHex(skyHex); scene.fog.color.setHex(skyHex);
+        dynamicGrassMats.forEach((m) => m.color.setHex(theme.grassColor));
+        dynamicFoliageMats.forEach((m) => m.color.setHex(theme.foliageColor));
+        applyWeaponEvolutionVisuals();
+        applyArmorSkinVisuals();
+      }
+
+      function jumpToCampaignStage(targetStageNum) {
+        if (playerState.inCutscene || targetStageNum > (playerState.maxUnlockedStage || 1)) return;
+        if (introFlyover.active) finishStartGameFlyover();
+        standUpPlayer(); closeDialogue();
+        document.getElementById('world-map-modal').style.display = 'none';
+        playerState.stage = Math.max(1, targetStageNum);
+        playerState.highestStage = Math.max(playerState.highestStage || 1, playerState.stage);
+        playerState.shards = 0; playerState.totalShards = Math.min(14, 5 + Math.floor((playerState.stage - 1) * 0.75));
+        playerState.golemsDefeated = 0; playerState.golemGoal = 2 + playerState.stage;
+        playerState.beaconActive = false; boardingGuidePillar.material.opacity = 0.0;
+        playerState.quests = { talkedEldrin: false, collectedShards: false, defeatedGolems: false, activatedBeacon: false };
+        if (beaconBeam) { scene.remove(beaconBeam); beaconBeam = null; }
+        playerState.hp = playerState.maxHp; playerState.mp = playerState.maxMp;
+        applyStageVisuals(); spawnStageShards(); spawnRandomArmorPickups(3); spawnStageEnemies();
+        playerObj.position.set(0, 1.5, 6); playerVelY = 0;
+        updateHUD(true);
+      }
+
+      function launchNextStageAirship() {
+        if (playerState.inCutscene || !isAllQuestsComplete() || !isPlayerAtAirshipDock()) return;
+        playerState.inCutscene = true;
+        airshipBanner.style.display = 'none'; boardingGuidePillar.material.opacity = 0.0;
+        closeDialogue(); AudioEngine.playSfx('airship');
+        const nextStageNum = playerState.stage + 1;
+        playerState.maxUnlockedStage = Math.max(playerState.maxUnlockedStage || 1, nextStageNum);
+        playerState.highestStage = Math.max(playerState.highestStage || 1, nextStageNum);
+        const nextTheme = getStageThemeByNumber(nextStageNum);
+        document.getElementById('cutscene-top-text').textContent = tr(`🚢 เรือเหาะกำลังทะยานสู่ด่านที่ ${nextStageNum}...`, `🚢 Flying to Stage ${nextStageNum}...`, `🚢 飞空艇正前往第 ${nextStageNum} 关...`);
+        document.getElementById('cutscene-bottom-text').textContent = tr(nextTheme.name, nextTheme.nameEn, nextTheme.nameZh);
+        cutsceneOverlay.style.display = 'flex';
+        let flyStep = 0;
+        const flyInterval = setInterval(() => {
+          flyStep++;
+          airshipGroup.position.x += 0.9; airshipGroup.position.y += 0.35;
+          if (flyStep === 25) {
+            playerState.stage = nextStageNum;
+            playerState.shards = 0; playerState.totalShards = Math.min(14, 5 + Math.floor((playerState.stage - 1) * 0.75));
+            playerState.golemsDefeated = 0; playerState.golemGoal = 2 + playerState.stage;
+            playerState.beaconActive = false;
+            playerState.quests = { talkedEldrin: false, collectedShards: false, defeatedGolems: false, activatedBeacon: false };
+            if (beaconBeam) { scene.remove(beaconBeam); beaconBeam = null; }
+            applyStageVisuals(); spawnStageShards(); spawnRandomArmorPickups(3); spawnStageEnemies();
+          }
+          if (flyStep >= 46) {
+            clearInterval(flyInterval);
+            airshipGroup.position.set(0, 0, 0);
+            playerObj.position.set(0, 1.5, 6); playerVelY = 0;
+            playerState.hp = playerState.maxHp; playerState.mp = playerState.maxMp;
+            playerState.inCutscene = false; cutsceneOverlay.style.display = 'none';
+            hasExplicitSaveSession = true; gainExp(150); playerState.gold += 200;
+            updateHUD(true);
+          }
+        }, 45);
+      }
+      document.getElementById('btn-board-airship').addEventListener('click', launchNextStageAirship);
+
+      // Collapsible Left Status Card
+      const heroCardBox = document.getElementById('hero-card-box');
+      const heroMiniPill = document.getElementById('hero-mini-pill');
+      let heroCardTimer = null;
+      function collapseHeroCard() { if (heroCardTimer) clearTimeout(heroCardTimer); heroCardBox.classList.add('collapsed'); heroMiniPill.style.display = 'inline-flex'; }
+      function showHeroCardBriefly(ms = 3500) {
+        heroCardBox.classList.remove('collapsed'); heroMiniPill.style.display = 'none';
+        if (heroCardTimer) clearTimeout(heroCardTimer);
+        heroCardTimer = setTimeout(collapseHeroCard, ms);
+      }
+      heroMiniPill.addEventListener('click', () => { AudioEngine.playSfx('jump'); showHeroCardBriefly(4000); });
+      document.getElementById('btn-collapse-hero').addEventListener('click', (e) => { e.stopPropagation(); collapseHeroCard(); });
+
+      let hasExplicitSaveSession = false;
+      function updateHUD(autoSave = false) {
+        const theme = getCurrentTheme();
+        const evo = getWeaponEvolution(playerState.weaponLevel);
+        document.getElementById('stage-badge').textContent = tr(`[ด่าน ${playerState.stage}]`, `[Stage ${playerState.stage}]`, `[第${playerState.stage}关]`);
+        document.getElementById('quest-stage-title').textContent = '📜 ' + tr(theme.shortTitle, theme.shortTitleEn, theme.shortTitleZh);
+        document.getElementById('hero-title-text').textContent = playerState.activeArmor
+          ? tr(playerState.activeArmor.nameTh, playerState.activeArmor.nameEn, playerState.activeArmor.nameZh)
+          : tr('นักสำรวจเวหา (Sky Walker)', 'Sky Walker (Aether Knight)', '苍穹漫步者 (天空骑士)');
+        document.getElementById('hero-lvl-badge').textContent = 'Lv.' + playerState.level;
+        const wSub = document.getElementById('hero-weapon-name');
+        wSub.textContent = tr(evo.nameTh, evo.nameEn, evo.nameZh);
+        wSub.style.color = evo.hexStr;
+
+        document.getElementById('lbl-atk').textContent = tr('โจมตี', 'ATK', '攻击');
+        document.getElementById('lbl-def').textContent = tr('ป้องกัน', 'DEF', '防御');
+        document.getElementById('lbl-shard').textContent = tr('ผลึก', 'Shards', '水晶');
+
+        document.getElementById('q-eldrin-text').textContent = tr('คุยกับเอลดริน (จัตุรัสกลาง)', 'Talk to Eldrin (Central Plaza)', '与埃尔德林对话（中央广场）');
+        document.getElementById('q-shards-lbl').textContent = tr('เก็บผลึกเอเธอร์', 'Collect Aether Shards', '收集以太水晶');
+        document.getElementById('q-golems-lbl').textContent = tr(`ปราบ${theme.golemName}`, `Defeat ${theme.golemNameEn}`, `击败${theme.golemNameZh}`);
+        document.getElementById('q-beacon-text').textContent = tr('เปิดเสาสัญญาณ (หอคอยเหนือ)', 'Activate Beacon (North Spire)', '激活天空信标（北方塔）');
+
+        document.getElementById('gold-val').textContent = playerState.gold;
+        document.getElementById('atk-val').textContent = getEffectiveAtk();
+        document.getElementById('def-val').textContent = getEffectiveDef();
+        document.getElementById('shard-val').textContent = playerState.shards + ' / ' + playerState.totalShards;
+        document.getElementById('potion-count').textContent = 'x' + playerState.potions;
+        document.getElementById('mini-lvl').textContent = '⚔️ Lv.' + playerState.level;
+        document.getElementById('mini-hp').textContent = Math.ceil(playerState.hp);
+        document.getElementById('mini-gold').textContent = playerState.gold;
+
+        const armorPill = document.getElementById('armor-timer-pill');
+        if (playerState.activeArmor && playerState.armorTimer > 0) {
+          armorPill.style.display = 'inline-flex';
+          const sName = tr(playerState.activeArmor.nameTh, playerState.activeArmor.nameEn, playerState.activeArmor.nameZh);
+          document.getElementById('armor-timer-text').textContent = `${sName}: ${Math.ceil(playerState.armorTimer)}s`;
+        } else {
+          armorPill.style.display = 'none';
+        }
+
+        document.getElementById('hp-bar').style.width = Math.max(0, Math.min(100, (playerState.hp / playerState.maxHp) * 100)) + '%';
+        document.getElementById('mp-bar').style.width = Math.max(0, Math.min(100, (playerState.mp / playerState.maxMp) * 100)) + '%';
+        document.getElementById('exp-bar').style.width = Math.max(0, Math.min(100, (playerState.exp / playerState.nextExp) * 100)) + '%';
+        document.getElementById('hp-text').textContent = Math.ceil(playerState.hp) + ' / ' + playerState.maxHp;
+        document.getElementById('mp-text').textContent = Math.floor(playerState.mp) + ' / ' + playerState.maxMp;
+        document.getElementById('exp-text').textContent = playerState.exp + ' / ' + playerState.nextExp;
+
+        document.getElementById('q-shard-count').textContent = Math.min(playerState.totalShards, playerState.shards);
+        document.getElementById('q-shard-goal').textContent = playerState.totalShards;
+        document.getElementById('q-golem-count').textContent = Math.min(playerState.golemGoal, playerState.golemsDefeated);
+        document.getElementById('q-golem-goal').textContent = playerState.golemGoal;
+
+        const qMap = [['q-eldrin', playerState.quests.talkedEldrin], ['q-shards', playerState.quests.collectedShards], ['q-golems', playerState.quests.defeatedGolems], ['q-beacon', playerState.quests.activatedBeacon]];
+        let doneCount = 0;
+        qMap.forEach(([id, done]) => {
+          const el = document.getElementById(id);
+          if (done) { el.classList.add('done'); el.querySelector('.quest-check').textContent = '✓'; doneCount++; }
+          else { el.classList.remove('done'); el.querySelector('.quest-check').textContent = ''; }
+        });
+        document.getElementById('quest-progress-badge').textContent = doneCount + '/4';
+
+        if (doneCount === 4) {
+          airshipBanner.style.display = 'flex';
+          const atDock = isPlayerAtAirshipDock();
+          const bBtn = document.getElementById('btn-board-airship');
+          bBtn.style.display = atDock ? 'inline-block' : 'none';
+          bBtn.textContent = tr('🚢 ขึ้นเรือเหาะไปเมืองใหม่', '🚢 Board Airship to Next Stage', '🚢 搭乘飞空艇前往下一关');
+          document.getElementById('airship-banner-title').textContent = atDock
+            ? tr(`🚢 ถึงฐานขึ้นยานแล้ว! พร้อมไปด่านที่ ${playerState.stage + 1}!`, `🚢 At Airship Dock! Ready for Stage ${playerState.stage + 1}!`, `🚢 已抵达登船台！准备前往第 ${playerState.stage + 1} 关！`)
+            : tr(`🎉 ภารกิจครบ 4/4! เดินไปที่ "ท่าเรือเหาะตะวันออก" เพื่อขึ้นยาน!`, `🎉 4/4 Quests Done! Walk to East Airship Dock!`, `🎉 4/4 任务完成！请步行前往东方码头登船！`);
+          document.getElementById('airship-banner-sub').textContent = tr('เดินตามเส้นประสีเขียวบนเรดาร์มินิแมปไปยังท่าเรือตะวันออก', 'Follow the green radar line on the minimap to the East Dock', '跟随小地图绿色引导线前往东方码头');
+        } else {
+          airshipBanner.style.display = 'none';
+        }
+        if (autoSave && hasExplicitSaveSession) saveGameToStorage(false);
+      }
+
+      function gainExp(amount) {
+        playerState.exp += amount;
+        while (playerState.exp >= playerState.nextExp) {
+          playerState.exp -= playerState.nextExp;
+          playerState.level += 1;
+          playerState.nextExp = Math.floor(playerState.nextExp * 1.35);
+          playerState.maxHp += 25; playerState.hp = playerState.maxHp;
+          playerState.maxMp += 10; playerState.mp = playerState.maxMp;
+          playerState.atk += 5; playerState.def += 2;
+          AudioEngine.playSfx('upgrade'); showHeroCardBriefly(3800);
+          spawnFloatingText(playerObj.position.clone().add(new THREE.Vector3(0, 3.2, 0)), `🎉 Lv.${playerState.level}!`, '#fde047');
+        }
+        updateHUD(true);
+      }
+
+      const floatingContainer = document.getElementById('floating-labels');
+      function spawnFloatingText(worldPos, text, color = '#ffffff') {
+        const v = worldPos.clone().project(camera);
+        if (v.z > 1) return;
+        const div = document.createElement('div');
+        div.className = 'float-text';
+        div.style.left = ((v.x * 0.5 + 0.5) * window.innerWidth) + 'px';
+        div.style.top = ((-(v.y * 0.5) + 0.5) * window.innerHeight) + 'px';
+        div.style.color = color;
+        div.textContent = text;
+        floatingContainer.appendChild(div);
+        setTimeout(() => div.remove(), 1100);
       }
 
       // --- CrazyGames Rewarded Ad Integration for FREE Death Revive ---
