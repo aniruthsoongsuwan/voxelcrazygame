@@ -1605,39 +1605,82 @@
         updateHUD(true);
       }
 
-      function launchNextStageAirship() {
+            function launchNextStageAirship() {
         if (playerState.inCutscene || !isAllQuestsComplete() || !isPlayerAtAirshipDock()) return;
         playerState.inCutscene = true;
-        airshipBanner.style.display = 'none'; boardingGuidePillar.material.opacity = 0.0;
-        closeDialogue(); AudioEngine.playSfx('airship');
+        airshipBanner.style.display = 'none';
+        boardingGuidePillar.material.opacity = 0.0;
+        closeDialogue();
+        AudioEngine.playSfx('airship');
+
         const nextStageNum = playerState.stage + 1;
         playerState.maxUnlockedStage = Math.max(playerState.maxUnlockedStage || 1, nextStageNum);
         playerState.highestStage = Math.max(playerState.highestStage || 1, nextStageNum);
         const nextTheme = getStageThemeByNumber(nextStageNum);
-        document.getElementById('cutscene-top-text').textContent = tr(`🚢 เรือเหาะกำลังทะยานสู่ด่านที่ ${nextStageNum}...`, `🚢 Flying to Stage ${nextStageNum}...`, `🚢 飞空艇正前往第 ${nextStageNum} 关...`);
+
+        document.getElementById('cutscene-top-text').textContent = tr(
+          `🚢 อัศวินก้าวขึ้นเรือเหาะ ทะยานสู่ด่านที่ ${nextStageNum}...`,
+          `🚢 Knight boarding airship! Soaring to Stage ${nextStageNum}...`,
+          `🚢 骑士登上飞空艇！正飞往第 ${nextStageNum} 关...`
+        );
         document.getElementById('cutscene-bottom-text').textContent = tr(nextTheme.name, nextTheme.nameEn, nextTheme.nameZh);
         cutsceneOverlay.style.display = 'flex';
+
+        // หันหน้าตัวละครและพุ่งตัวขึ้นบนดาดฟ้าเรือเหาะ
+        playerObj.rotation.y = Math.PI / 2;
+        playerObj.position.set(42.5, 3.6, 0);
+
         let flyStep = 0;
         const flyInterval = setInterval(() => {
           flyStep++;
-          airshipGroup.position.x += 0.9; airshipGroup.position.y += 0.35;
+
+          // ยานเรือเหาะและตัวละครเคลื่อนที่ลอยขึ้นและพุ่งไปข้างหน้าพร้อมกัน 100%
+          airshipGroup.position.x += 1.05;
+          airshipGroup.position.y += 0.42;
+          playerObj.position.x += 1.05;
+          playerObj.position.y += 0.42;
+
+          // แอนิเมชันขยับดาบและตัวละครฉลองชัยชนะบนเรือเหาะ
+          const u = playerObj.userData;
+          if (u && u.armR) {
+            u.armR.rotation.x = -1.2 + Math.sin(flyStep * 0.4) * 0.35;
+          }
+
           if (flyStep === 25) {
             playerState.stage = nextStageNum;
-            playerState.shards = 0; playerState.totalShards = Math.min(14, 5 + Math.floor((playerState.stage - 1) * 0.75));
-            playerState.golemsDefeated = 0; playerState.golemGoal = 2 + playerState.stage;
+            playerState.shards = 0;
+            playerState.totalShards = Math.min(14, 5 + Math.floor((playerState.stage - 1) * 0.75));
+            playerState.golemsDefeated = 0;
+            playerState.golemGoal = 2 + playerState.stage;
             playerState.beaconActive = false;
             playerState.quests = { talkedEldrin: false, collectedShards: false, defeatedGolems: false, activatedBeacon: false };
             if (beaconBeam) { scene.remove(beaconBeam); beaconBeam = null; }
-            applyStageVisuals(); spawnStageShards(); spawnRandomArmorPickups(3); spawnStageEnemies();
+            applyStageVisuals();
+            spawnStageShards();
+            spawnRandomArmorPickups(3);
+            spawnStageEnemies();
           }
+
           if (flyStep >= 46) {
             clearInterval(flyInterval);
             airshipGroup.position.set(0, 0, 0);
-            playerObj.position.set(0, 1.5, 6); playerVelY = 0;
-            playerState.hp = playerState.maxHp; playerState.mp = playerState.maxMp;
-            playerState.inCutscene = false; cutsceneOverlay.style.display = 'none';
-            hasExplicitSaveSession = true; gainExp(150); playerState.gold += 200;
+            playerObj.position.set(0, 1.5, 6);
+            playerObj.rotation.set(0, 0, 0);
+            playerVelY = 0;
+            playerState.hp = playerState.maxHp;
+            playerState.mp = playerState.maxMp;
+            playerState.inCutscene = false;
+            cutsceneOverlay.style.display = 'none';
+            hasExplicitSaveSession = true;
+            gainExp(150);
+            playerState.gold += 200;
             updateHUD(true);
+            AudioEngine.playSfx('upgrade');
+            spawnFloatingText(
+              playerObj.position.clone().add(new THREE.Vector3(0, 3.2, 0)),
+              tr(`🚢 ยินดีต้อนรับสู่นครเวหาแห่งใหม่! [ด่าน ${nextStageNum}]`, `🚢 Welcome to New Sky Citadel! [Stage ${nextStageNum}]`, `🚢 欢迎抵达全新天空城！[第${nextStageNum}关]`),
+              '#fde047'
+            );
           }
         }, 45);
       }
